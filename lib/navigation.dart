@@ -1,6 +1,7 @@
 import 'package:about/about.dart';
 import 'package:core/core.dart';
 import 'package:detail_movie/detail_movie.dart';
+import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:flutter/material.dart';
 import 'package:search/search.dart';
 import 'package:season/season.dart';
@@ -45,8 +46,13 @@ Future<void> openSeeMore(BuildContext context, MediaCategory category) => _push(
   SeeMorePage(title: category.title, category: category, onItemTap: openMedia),
 );
 
-Future<void> openSearch(BuildContext context) =>
-    _push(context, const SearchPage(onItemTap: openTv));
+Future<void> openSearch(BuildContext context, MediaType type) => _push(
+  context,
+  SearchPage(
+    type: type,
+    onItemTap: (context, id) => openMedia(context, type, id),
+  ),
+);
 
 Future<void> openWatchlist(BuildContext context) => _push(
   context,
@@ -55,5 +61,7 @@ Future<void> openWatchlist(BuildContext context) => _push(
   ),
 );
 
-Future<void> openAbout(BuildContext context) =>
-    _push(context, const AboutPage());
+Future<void> openAbout(BuildContext context) => _push(
+  context,
+  AboutPage(onTestCrash: () => FirebaseCrashlytics.instance.crash()),
+);

@@ -4,4 +4,4 @@ import 'package:fpdart/fpdart.dart';
 
 part 'entities/search_result.dart';
 part 'repositories/search_repository.dart';
-part 'use_cases/search_tv.dart';
+part 'use_cases/search_media.dart';

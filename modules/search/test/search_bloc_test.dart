@@ -10,11 +10,16 @@ const ab = SearchResult(id: 2, name: 'AB');
 class FakeSearchRepository implements SearchRepository {
   final Map<String, (Duration, Either<Failure, List<SearchResult>>)> answers;
   final calls = <String>[];
+  final types = <MediaType>[];
   FakeSearchRepository(this.answers);
 
   @override
-  Future<Either<Failure, List<SearchResult>>> searchTv(String query) async {
+  Future<Either<Failure, List<SearchResult>>> search(
+    MediaType type,
+    String query,
+  ) async {
     calls.add(query);
+    types.add(type);
     final (delay, result) =
         answers[query] ??
         (Duration.zero, const Right<Failure, List<SearchResult>>([]));
@@ -23,7 +28,8 @@ class FakeSearchRepository implements SearchRepository {
   }
 }
 
-SearchBloc build(FakeSearchRepository repo) => SearchBloc(SearchTv(repo));
+SearchBloc build(FakeSearchRepository repo, [MediaType type = MediaType.tv]) =>
+    SearchBloc(SearchMedia(repo), type);
 
 void main() {
   test('blank query returns to Initial without calling the API', () async {
@@ -96,6 +102,14 @@ void main() {
     bloc.add(const SearchQueryChanged('ab'));
     await Future<void>.delayed(const Duration(milliseconds: 100));
     expect(bloc.state, const SearchLoaded([ab]));
+  });
+
+  test('searches the media type the bloc was created for', () async {
+    final repo = FakeSearchRepository({});
+    final bloc = build(repo, MediaType.movie);
+    bloc.add(const SearchQueryChanged('inception'));
+    await bloc.stream.firstWhere((s) => s is! SearchLoading);
+    expect(repo.types, [MediaType.movie]);
   });
 
   test('events compare by query', () {

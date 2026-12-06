@@ -1,4 +1,4 @@
-part of 'data.dart';
+part of '../data.dart';
 
 class SeasonDetailModel {
   final Map<String, dynamic> json;

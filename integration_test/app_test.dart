@@ -54,6 +54,8 @@ void main() {
     await tester.pumpWidget(const MyApp());
     await waitFor(tester, find.text('Now Playing'));
 
+    await tester.tap(find.text('TV Series'));
+    await tester.pumpAndSettle();
     await tester.tap(find.byIcon(Icons.search));
     await waitFor(tester, find.text('Search TV Series'));
     await tester.enterText(find.byType(CustomFormField), 'Dark');

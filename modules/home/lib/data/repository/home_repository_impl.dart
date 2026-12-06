@@ -1,4 +1,4 @@
-part of 'data.dart';
+part of '../data.dart';
 
 class HomeRepositoryImpl implements HomeRepository {
   final HomeRemoteDataSource remote;

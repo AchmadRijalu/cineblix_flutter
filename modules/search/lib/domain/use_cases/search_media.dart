@@ -1,9 +1,11 @@
 part of '../domain.dart';
 
-class SearchTv {
+class SearchMedia {
   final SearchRepository repository;
-  SearchTv(this.repository);
+  SearchMedia(this.repository);
 
-  Future<Either<Failure, List<SearchResult>>> call(String query) =>
-      repository.searchTv(query);
+  Future<Either<Failure, List<SearchResult>>> call(
+    MediaType type,
+    String query,
+  ) => repository.search(type, query);
 }

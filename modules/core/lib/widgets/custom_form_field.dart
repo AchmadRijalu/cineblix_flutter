@@ -65,18 +65,23 @@ class _CustomFormFieldState extends State<CustomFormField> {
 
   @override
   Widget build(BuildContext context) {
+    final onSurface = Theme.of(context).colorScheme.onSurface;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         if (widget.isShowTitle) ...[
           Text(
             widget.title!,
-            style: blackTextStyle.copyWith(fontWeight: regular, fontSize: 14),
+            style: blackTextStyle.copyWith(
+              color: onSurface,
+              fontWeight: regular,
+              fontSize: 14,
+            ),
           ),
           const SizedBox(height: 12),
         ],
         TextFormField(
-          cursorColor: blackColor,
+          cursorColor: onSurface,
           autovalidateMode: widget.autovalidateMode,
           keyboardType: widget.keyBoardType,
           validator: widget.validator,
@@ -87,7 +92,7 @@ class _CustomFormFieldState extends State<CustomFormField> {
           decoration: InputDecoration(
             focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(24),
-              borderSide: BorderSide(color: blackColor, width: 2.0),
+              borderSide: BorderSide(color: onSurface, width: 2.0),
             ),
             suffix: _suffixWidget,
             hintText: widget.hintText,

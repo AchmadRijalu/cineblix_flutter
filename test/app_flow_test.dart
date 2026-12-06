@@ -152,11 +152,33 @@ void main() {
   });
 
   group('Search', () {
-    testWidgets('searching from Home opens the TV detail of a result', (
+    testWidgets('searching from the Movies tab opens the movie detail', (
       tester,
     ) async {
       setUpApp();
       await openApp(tester);
+      await tester.tap(find.byIcon(Icons.search));
+      await tester.pumpAndSettle();
+      expect(find.text('Search Movies'), findsOneWidget);
+
+      await tester.enterText(find.byType(CustomFormField), 'Inception');
+      await tester.testTextInput.receiveAction(TextInputAction.search);
+      await tester.pumpAndSettle();
+      expect(find.text('Dark'), findsNothing);
+
+      await tester.tap(find.byType(PosterTile));
+      await tester.pumpAndSettle();
+      expect(find.text('Dreams within dreams.'), findsOneWidget);
+      expect(find.text('Inception'), findsOneWidget);
+    });
+
+    testWidgets('searching from the TV Series tab opens the TV detail', (
+      tester,
+    ) async {
+      setUpApp();
+      await openApp(tester);
+      await tester.tap(find.text('TV Series'));
+      await tester.pumpAndSettle();
       await tester.tap(find.byIcon(Icons.search));
       await tester.pumpAndSettle();
       expect(find.text('Type a title and press search'), findsOneWidget);

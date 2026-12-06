@@ -65,10 +65,37 @@ void main() {
           ),
         }, log: log),
       );
-      expect((await ds.searchTv('Tom & Jerry')).single.name, 'Tom & Jerry');
+      expect(
+        (await ds.search(MediaType.tv, 'Tom & Jerry')).single.name,
+        'Tom & Jerry',
+      );
       expect(log.single.path, '/search/tv');
       expect(log.single.uri.queryParameters['query'], 'Tom & Jerry');
       expect(log.single.uri.query, contains('query=Tom+%26+Jerry'));
+    });
+  });
+
+  group('movie search', () {
+    test('calls /search/movie and reads the movie title', () async {
+      final log = <RequestOptions>[];
+      final ds = SearchRemoteDataSource(
+        fakeDio({
+          '/search/movie': (
+            200,
+            {
+              'results': [
+                {'id': 27205, 'title': 'Inception', 'vote_average': 8.4},
+              ],
+            },
+          ),
+        }, log: log),
+      );
+      final result = (await ds.search(MediaType.movie, 'Inception')).single;
+      expect(log.single.path, '/search/movie');
+      expect(
+        result.toEntity(),
+        const SearchResult(id: 27205, name: 'Inception', voteAverage: 8.4),
+      );
     });
   });
 
@@ -86,13 +113,16 @@ void main() {
           }),
         ),
       );
-      expect((await SearchTv(repo)('dark')).getOrElse((_) => []), [dark]);
+      expect(
+        (await SearchMedia(repo)(MediaType.tv, 'dark')).getOrElse((_) => []),
+        [dark],
+      );
     });
 
     test('an HTTP error becomes a ServerFailure', () async {
       final repo = SearchRepositoryImpl(SearchRemoteDataSource(fakeDio({})));
       expect(
-        await repo.searchTv('x'),
+        await repo.search(MediaType.tv, 'x'),
         const Left<Failure, List<SearchResult>>(ServerFailure('not found')),
       );
     });
@@ -104,7 +134,7 @@ void main() {
         ),
       );
       expect(
-        await repo.searchTv('x'),
+        await repo.search(MediaType.tv, 'x'),
         const Left<Failure, List<SearchResult>>(
           ConnectionFailure('Failed to connect to the network'),
         ),

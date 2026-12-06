@@ -16,7 +16,8 @@ Dio createDio(SecurityContext context, [String key = apiKey]) {
   }
   return Dio(BaseOptions(baseUrl: baseUrl, queryParameters: {'api_key': key}))
     ..httpClientAdapter = IOHttpClientAdapter(
-      createHttpClient: () => HttpClient(context: context)
-        ..badCertificateCallback = (_, _, _) => false,
+      createHttpClient: () =>
+          HttpClient(context: context)
+            ..badCertificateCallback = (_, _, _) => false,
     );
 }

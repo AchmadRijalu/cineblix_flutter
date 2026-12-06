@@ -101,7 +101,7 @@ void main() {
 
   test('repository save/remove return messages and update status', () async {
     final db = helperAt(tempDbPath());
-    final repo = WatchlistRepositoryImpl(db);
+    final repo = WatchlistRepositoryImpl(WatchlistLocalDataSource(db));
     expect(
       await repo.saveWatchlist(inceptionItem),
       const Right<Failure, String>('Added to Watchlist'),
@@ -128,7 +128,9 @@ void main() {
 
   test('a database that cannot be opened becomes a DatabaseFailure', () async {
     final repo = WatchlistRepositoryImpl(
-      helperAt(Directory.systemTemp.createTempSync().path),
+      WatchlistLocalDataSource(
+        helperAt(Directory.systemTemp.createTempSync().path),
+      ),
     );
     expect(
       (await repo.getWatchlist()).getLeft().toNullable(),

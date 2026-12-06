@@ -22,13 +22,16 @@ const results = {
 
 Future<List<int>> openSearch(
   WidgetTester tester,
-  Map<String, (int, Object)> routes,
-) async {
+  Map<String, (int, Object)> routes, {
+  MediaType type = MediaType.tv,
+}) async {
   GetIt.instance.registerSingleton(fakeDio(routes));
   initSearch(GetIt.instance);
   final tapped = <int>[];
   await tester.pumpWidget(
-    MaterialApp(home: SearchPage(onItemTap: (_, id) => tapped.add(id))),
+    MaterialApp(
+      home: SearchPage(type: type, onItemTap: (_, id) => tapped.add(id)),
+    ),
   );
   return tapped;
 }
@@ -87,6 +90,36 @@ void main() {
     await submit(tester, 'zzz');
     await tester.pumpAndSettle();
     expect(find.text('No TV series found for "zzz"'), findsOneWidget);
+  });
+
+  testWidgets('the movie search calls /search/movie and lists movies', (
+    tester,
+  ) async {
+    final tapped = await openSearch(tester, {
+      '/search/movie': (
+        200,
+        {
+          'results': [
+            {'id': 7, 'title': 'Inception', 'poster_path': null},
+          ],
+        },
+      ),
+    }, type: MediaType.movie);
+    expect(find.widgetWithText(AppBar, 'Search Movies'), findsOneWidget);
+
+    await submit(tester, 'Inception');
+    await tester.pumpAndSettle();
+    await tester.tap(find.byType(PosterTile));
+    expect(tapped, [7]);
+  });
+
+  testWidgets('no movies are reported as movies', (tester) async {
+    await openSearch(tester, {
+      '/search/movie': (200, {'results': []}),
+    }, type: MediaType.movie);
+    await submit(tester, 'zzz');
+    await tester.pumpAndSettle();
+    expect(find.text('No movies found for "zzz"'), findsOneWidget);
   });
 
   testWidgets('API errors are shown', (tester) async {

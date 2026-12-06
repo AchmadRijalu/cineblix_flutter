@@ -28,7 +28,7 @@ Future<Taps> openHome(
         onMovieTap: (_, id) => taps.movies.add(id),
         onTvTap: (_, id) => taps.tvs.add(id),
         onSeeMore: (_, category) => taps.seeMore.add(category),
-        onSearch: (_) => taps.other.add('search'),
+        onSearch: (_, type) => taps.other.add('search ${type.name}'),
         onWatchlist: (_) => taps.other.add('watchlist'),
         onAbout: (_) => taps.other.add('about'),
       ),
@@ -140,6 +140,15 @@ void main() {
     await tester.tap(find.byIcon(Icons.search));
     await tester.tap(find.byIcon(Icons.favorite));
     await tester.tap(find.byIcon(Icons.info));
-    expect(taps.other, ['search', 'watchlist', 'about']);
+    expect(taps.other, ['search movie', 'watchlist', 'about']);
+  });
+
+  testWidgets('searching from the TV Series tab searches TV series', (
+    tester,
+  ) async {
+    final taps = await openHome(tester, routes);
+    await openTvTab(tester);
+    await tester.tap(find.byIcon(Icons.search));
+    expect(taps.other, ['search tv']);
   });
 }

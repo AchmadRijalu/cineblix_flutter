@@ -4,6 +4,6 @@ import 'package:fpdart/fpdart.dart';
 
 import '../domain/domain.dart';
 
-part 'season_detail_model.dart';
-part 'season_remote_data_source.dart';
-part 'season_repository_impl.dart';
+part 'models/season_detail_model.dart';
+part 'data_source/season_remote_data_source.dart';
+part 'repository/season_repository_impl.dart';

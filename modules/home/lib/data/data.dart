@@ -4,7 +4,7 @@ import 'package:fpdart/fpdart.dart';
 
 import '../domain/domain.dart';
 
-part 'home_remote_data_source.dart';
-part 'home_repository_impl.dart';
-part 'movie_model.dart';
-part 'tv_model.dart';
+part 'data_source/home_remote_data_source.dart';
+part 'repository/home_repository_impl.dart';
+part 'models/movie_model.dart';
+part 'models/tv_model.dart';

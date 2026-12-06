@@ -1,11 +1,11 @@
 import 'dart:ui';
 
-Color whiteColor = const Color(0xffFFFFFF);
-Color blackColor = const Color(0xff14193F);
-Color greyColor = const Color(0xffA4A8AE);
-Color lightBackgroundColor = const Color(0xffF6F8FB);
-Color darkBackgroundColor = const Color(0xff020518);
-Color primaryColor = const Color(0xff2563EB);
-Color primaryDarkColor = const Color(0xff004AC6);
-Color redColor = const Color(0xffF52828);
-Color greenColor = const Color(0xff1E6F5C);
+const whiteColor = Color(0xffFFFFFF);
+const blackColor = Color(0xff14193F);
+const greyColor = Color(0xffA4A8AE);
+const lightBackgroundColor = Color(0xffF6F8FB);
+const darkBackgroundColor = Color(0xff020518);
+const primaryColor = Color(0xff2563EB);
+const primaryDarkColor = Color(0xff004AC6);
+const redColor = Color(0xffF52828);
+const greenColor = Color(0xff1E6F5C);

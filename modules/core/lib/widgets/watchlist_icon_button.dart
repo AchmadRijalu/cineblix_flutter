@@ -13,7 +13,7 @@ class WatchlistIconButton extends StatelessWidget {
   Widget build(BuildContext context) => IconButton(
     tooltip: isAdded ? 'Remove from Watchlist' : 'Add to Watchlist',
     icon: Icon(isAdded ? Icons.favorite : Icons.favorite_border),
-    color: isAdded ? Colors.red : null,
+    color: isAdded ? redColor : null,
     onPressed: onPressed,
   );
 }

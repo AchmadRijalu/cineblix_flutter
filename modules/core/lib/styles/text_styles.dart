@@ -3,15 +3,15 @@ import 'package:google_fonts/google_fonts.dart';
 
 import 'colors.dart';
 
-TextStyle blackTextStyle = GoogleFonts.poppins(color: blackColor);
-TextStyle whiteTextStyle = GoogleFonts.poppins(color: whiteColor);
-TextStyle greyTextStyle = GoogleFonts.poppins(color: greyColor);
-TextStyle primaryDarkTextStyle = GoogleFonts.poppins(color: primaryDarkColor);
+final blackTextStyle = GoogleFonts.poppins(color: blackColor);
+final whiteTextStyle = GoogleFonts.poppins(color: whiteColor);
+final greyTextStyle = GoogleFonts.poppins(color: greyColor);
+final primaryDarkTextStyle = GoogleFonts.poppins(color: primaryDarkColor);
 
-FontWeight light = FontWeight.w300;
-FontWeight regular = FontWeight.w400;
-FontWeight medium = FontWeight.w500;
-FontWeight semiBold = FontWeight.w600;
-FontWeight bold = FontWeight.w700;
-FontWeight extraBold = FontWeight.w800;
-FontWeight black = FontWeight.w900;
+const light = FontWeight.w300;
+const regular = FontWeight.w400;
+const medium = FontWeight.w500;
+const semiBold = FontWeight.w600;
+const bold = FontWeight.w700;
+const extraBold = FontWeight.w800;
+const black = FontWeight.w900;

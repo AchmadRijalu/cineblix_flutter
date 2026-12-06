@@ -1,3 +1,5 @@
+import 'dart:ui' show Brightness;
+
 import 'package:core/core.dart';
 import 'package:flutter/painting.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -25,6 +27,19 @@ void main() {
     expect(whiteTextStyle.color, whiteColor);
     expect(greyTextStyle.color, greyColor);
     expect(primaryDarkTextStyle.color, primaryDarkColor);
+  });
+
+  test('appTheme maps tokens for light and dark', () {
+    final lightTheme = appTheme(Brightness.light);
+    final darkTheme = appTheme(Brightness.dark);
+    expect(lightTheme.colorScheme.primary, primaryColor);
+    expect(lightTheme.colorScheme.error, redColor);
+    expect(lightTheme.scaffoldBackgroundColor, lightBackgroundColor);
+    expect(lightTheme.colorScheme.onSurface, blackColor);
+    expect(darkTheme.brightness, Brightness.dark);
+    expect(darkTheme.scaffoldBackgroundColor, darkBackgroundColor);
+    expect(darkTheme.colorScheme.onSurface, whiteColor);
+    expect(lightTheme.textTheme.bodyMedium?.fontFamily, contains('Poppins'));
   });
 
   test('font weights', () {

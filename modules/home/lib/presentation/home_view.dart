@@ -4,7 +4,7 @@ class HomeView extends StatelessWidget {
   final void Function(BuildContext context, int id) onMovieTap;
   final void Function(BuildContext context, int id) onTvTap;
   final void Function(BuildContext context, MediaCategory category) onSeeMore;
-  final void Function(BuildContext context) onSearch;
+  final void Function(BuildContext context, MediaType type) onSearch;
   final void Function(BuildContext context) onWatchlist;
   final void Function(BuildContext context) onAbout;
 
@@ -24,10 +24,17 @@ class HomeView extends StatelessWidget {
     child: Scaffold(
       appBar: AppBar(
         actions: [
-          IconButton(
-            tooltip: 'Search TV series',
-            icon: const Icon(Icons.search),
-            onPressed: () => onSearch(context),
+          Builder(
+            builder: (context) => IconButton(
+              tooltip: 'Search',
+              icon: const Icon(Icons.search),
+              onPressed: () => onSearch(
+                context,
+                DefaultTabController.of(context).index == 0
+                    ? MediaType.movie
+                    : MediaType.tv,
+              ),
+            ),
           ),
           IconButton(
             tooltip: 'Watchlist',

@@ -32,8 +32,9 @@ void main() {
 
   test('pinned certificate is a valid PEM', () {
     expect(
-      () => SecurityContext()
-        ..setTrustedCertificates('certificates/amazon_root_ca_1.pem'),
+      () =>
+          SecurityContext()
+            ..setTrustedCertificates('certificates/amazon_root_ca_1.pem'),
       returnsNormally,
     );
   });

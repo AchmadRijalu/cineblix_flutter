@@ -1,4 +1,4 @@
-part of 'data.dart';
+part of '../data.dart';
 
 class DetailMovieRemoteDataSource {
   final Dio dio;

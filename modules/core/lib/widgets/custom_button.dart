@@ -90,8 +90,8 @@ class _CustomFilledButtonState extends State<CustomFilledButton>
               borderRadius: BorderRadius.circular(50),
               child: InkWell(
                 borderRadius: BorderRadius.circular(50),
-                splashColor: Colors.white.withValues(alpha: 0.2),
-                highlightColor: Colors.white.withValues(alpha: 0.1),
+                splashColor: whiteColor.withValues(alpha: 0.2),
+                highlightColor: whiteColor.withValues(alpha: 0.1),
                 onTap: (widget.isDisabled || widget.isLoading)
                     ? null
                     : widget.onPressed,
@@ -105,7 +105,7 @@ class _CustomFilledButtonState extends State<CustomFilledButton>
                             child: CircularProgressIndicator(
                               strokeWidth: 2.5,
                               valueColor: AlwaysStoppedAnimation<Color>(
-                                Colors.white,
+                                whiteColor,
                               ),
                             ),
                           )

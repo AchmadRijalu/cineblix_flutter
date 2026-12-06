@@ -4,7 +4,7 @@ class HomePage extends StatelessWidget {
   final void Function(BuildContext context, int id) onMovieTap;
   final void Function(BuildContext context, int id) onTvTap;
   final void Function(BuildContext context, MediaCategory category) onSeeMore;
-  final void Function(BuildContext context) onSearch;
+  final void Function(BuildContext context, MediaType type) onSearch;
   final void Function(BuildContext context) onWatchlist;
   final void Function(BuildContext context) onAbout;
 

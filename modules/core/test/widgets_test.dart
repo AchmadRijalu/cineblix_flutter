@@ -262,7 +262,7 @@ void main() {
       expect(find.byTooltip('Remove from Watchlist'), findsOneWidget);
       expect(
         tester.widget<IconButton>(find.byType(IconButton)).color,
-        Colors.red,
+        redColor,
       );
     });
 

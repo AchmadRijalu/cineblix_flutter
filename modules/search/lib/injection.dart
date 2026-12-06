@@ -1,3 +1,4 @@
+import 'package:core/core.dart';
 import 'package:get_it/get_it.dart';
 
 import 'data/data.dart';
@@ -10,6 +11,8 @@ void initSearch(GetIt locator) {
     ..registerLazySingleton<SearchRepository>(
       () => SearchRepositoryImpl(locator()),
     )
-    ..registerLazySingleton(() => SearchTv(locator()))
-    ..registerFactory(() => SearchBloc(locator()));
+    ..registerLazySingleton(() => SearchMedia(locator()))
+    ..registerFactoryParam<SearchBloc, MediaType, void>(
+      (type, _) => SearchBloc(locator(), type),
+    );
 }

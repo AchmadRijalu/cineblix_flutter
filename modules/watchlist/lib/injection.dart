@@ -7,6 +7,7 @@ import 'presentation/presentation.dart';
 void initWatchlist(GetIt locator) {
   locator
     ..registerLazySingleton(DatabaseHelper.new)
+    ..registerLazySingleton(() => WatchlistLocalDataSource(locator()))
     ..registerLazySingleton<WatchlistRepository>(
       () => WatchlistRepositoryImpl(locator()),
     )

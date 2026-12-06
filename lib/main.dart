@@ -40,9 +40,8 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       title: 'Cineblix',
       navigatorObservers: navigatorObservers,
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
-      ),
+      theme: appTheme(Brightness.light),
+      darkTheme: appTheme(Brightness.dark),
       home: const HomePage(
         onMovieTap: openMovie,
         onTvTap: openTv,

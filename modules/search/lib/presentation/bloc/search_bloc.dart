@@ -1,9 +1,10 @@
 part of '../presentation.dart';
 
 class SearchBloc extends Bloc<SearchEvent, SearchState> {
-  final SearchTv _searchTv;
+  final SearchMedia _search;
+  final MediaType _type;
 
-  SearchBloc(this._searchTv) : super(SearchInitial()) {
+  SearchBloc(this._search, this._type) : super(SearchInitial()) {
     on<SearchQueryChanged>(_onQueryChanged, transformer: restartable());
   }
 
@@ -15,7 +16,7 @@ class SearchBloc extends Bloc<SearchEvent, SearchState> {
     if (query.isEmpty) return emit(SearchInitial());
 
     emit(SearchLoading());
-    final result = await _searchTv(query);
+    final result = await _search(_type, query);
     emit(
       result.match(
         (f) => SearchError(f.message),

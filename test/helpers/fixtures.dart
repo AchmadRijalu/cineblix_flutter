@@ -92,6 +92,18 @@ const searchJson = {
   ],
 };
 
+const movieSearchJson = {
+  'results': [
+    {
+      'id': 1,
+      'title': 'Inception',
+      'overview': 'Dreams within dreams.',
+      'poster_path': null,
+      'vote_average': 8.4,
+    },
+  ],
+};
+
 final Map<String, (int, Object)> allRoutes = {
   '/movie/now_playing': (200, movieList('Now')),
   '/movie/popular': (200, movieList('Pop', totalPages: 2)),
@@ -105,4 +117,5 @@ final Map<String, (int, Object)> allRoutes = {
   '/tv/1/recommendations': (200, {'results': <Object>[]}),
   '/tv/1/season/1': (200, seasonJson),
   '/search/tv': (200, searchJson),
+  '/search/movie': (200, movieSearchJson),
 };

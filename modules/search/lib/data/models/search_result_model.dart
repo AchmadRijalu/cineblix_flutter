@@ -1,4 +1,4 @@
-part of 'data.dart';
+part of '../data.dart';
 
 class SearchResultModel {
   final int id;
@@ -18,7 +18,7 @@ class SearchResultModel {
   factory SearchResultModel.fromJson(Map<String, dynamic> json) =>
       SearchResultModel(
         id: json['id'],
-        name: json['name'] ?? '',
+        name: json['name'] ?? json['title'] ?? '',
         overview: json['overview'],
         posterPath: json['poster_path'],
         voteAverage: (json['vote_average'] ?? 0).toDouble(),

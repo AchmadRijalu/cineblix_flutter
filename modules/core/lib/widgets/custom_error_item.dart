@@ -41,12 +41,17 @@ class CustomErrorItem extends StatelessWidget {
                 color: redColor.withValues(alpha: 0.1),
                 shape: BoxShape.circle,
               ),
-              child: Icon(Icons.wifi_off_rounded, color: redColor, size: 36),
+              child: const Icon(
+                Icons.wifi_off_rounded,
+                color: redColor,
+                size: 36,
+              ),
             ),
             const SizedBox(height: 20),
             Text(
               title ?? 'Oops!',
               style: blackTextStyle.copyWith(
+                color: Theme.of(context).colorScheme.onSurface,
                 fontSize: 20,
                 fontWeight: semiBold,
               ),

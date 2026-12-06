@@ -1,15 +1,26 @@
 part of 'presentation.dart';
 
 class SearchPage extends StatelessWidget {
+  final MediaType type;
   final void Function(BuildContext context, int id) onItemTap;
-  const SearchPage({super.key, required this.onItemTap});
+  const SearchPage({super.key, required this.type, required this.onItemTap});
+
+  String get _label => switch (type) {
+    MediaType.movie => 'movies',
+    MediaType.tv => 'TV series',
+  };
 
   @override
   Widget build(BuildContext context) => BlocProvider(
-    create: (_) => GetIt.instance<SearchBloc>(),
+    create: (_) => GetIt.instance<SearchBloc>(param1: type),
     child: Builder(
       builder: (context) => Scaffold(
-        appBar: AppBar(title: const Text('Search TV Series')),
+        appBar: AppBar(
+          title: Text(switch (type) {
+            MediaType.movie => 'Search Movies',
+            MediaType.tv => 'Search TV Series',
+          }),
+        ),
         body: Column(
           children: [
             Padding(
@@ -17,7 +28,7 @@ class SearchPage extends StatelessWidget {
               child: CustomFormField(
                 title: null,
                 isShowTitle: false,
-                hintText: 'Search TV series',
+                hintText: 'Search $_label',
                 textInputAction: TextInputAction.search,
                 onFieldSubmitted: (q) =>
                     context.read<SearchBloc>().add(SearchQueryChanged(q)),
@@ -35,7 +46,7 @@ class SearchPage extends StatelessWidget {
                     child: SizedBox.expand(),
                   ),
                   SearchEmpty(:final query) => Center(
-                    child: Text('No TV series found for "$query"'),
+                    child: Text('No $_label found for "$query"'),
                   ),
                   SearchError(:final message) => CustomErrorItem(
                     message: message,
