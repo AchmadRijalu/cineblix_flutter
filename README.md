@@ -52,8 +52,6 @@ presentation (Page, Bloc) ──► domain (Entity, UseCase, Repository) ◄─�
 - Errors cross layers as `Either<Failure, T>` (`fpdart`).
 - Feature modules don't import each other's pages; navigation callbacks are wired in `lib/navigation.dart`.
 
-More detail in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
-
 ## Tech Stack
 
 Flutter 3.41 · Dart 3.11 · flutter_bloc · get_it · dio · fpdart · equatable · sqflite · google_fonts · Firebase Crashlytics & Analytics
